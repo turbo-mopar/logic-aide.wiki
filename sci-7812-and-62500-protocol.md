@@ -100,7 +100,7 @@ Polling an unmapped or disabled RAM offset on `SMEC`/`SBEC` firmware can cause t
 
 ## Related Pages
 
-- [DRB-II Commands, 10-Protocol XREF & Fault Registers](drb-ii-commands-and-prompts.md)
-- [ROM Architecture & SCI Protocol Overview](rom-and-sci-overview.md)
-- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview.md)
-- [Wiki Home](Home.md)
+- [DRB-II Commands, 10-Protocol XREF & Fault Registers](drb-ii-commands-and-prompts)
+- [ROM Architecture & SCI Protocol Overview](rom-and-sci-overview)
+- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview)
+- [Wiki Home](Home)

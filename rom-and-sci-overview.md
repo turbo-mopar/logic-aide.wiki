@@ -42,12 +42,12 @@ flowchart LR
 
 ## Verified Guides in This Category
 
-- [SCI 7812.5 & 62,500 Baud Protocol](sci-7812-and-62500-protocol.md) — Two-speed `8N1` bus framing, `0x12` `SetupHiSpeedDataTransfer`, SMEC `0xF2` vs. SBEC `0xF6` `FastDataOutputAddressTable`, `LM` `976` baud wake, and `12 ms` Dead-Cell Quarantine.
-- [DRB-II Commands & Prompts](drb-ii-commands-and-prompts.md) — `DRBFunctionTable` (`0x10`–`0x1C`/`0x23`), `DRBMemoryTable`, `mprxref` `402`-variable / `10`-protocol cross-reference, and `ERR0`–`ERR3` / `SW1`–`SW2` / `PIA1`–`PIA2` / `IPL1`–`IPL2` bitfields.
-- [Fuel & Spark Math: BATOFF, PEFTBL & WOTTBL](fuel-and-spark-math-peftbl-wottbl.md) — `6803` / `68HC11` `uint8`/`uint16` fixed-point fuel pulse width, dwell, `2-bar -> 3-bar` MAP scaling invariants, and `$FFC0`–`$FFFF` / `<= 11 ms` safety gates.
+- [SCI 7812.5 & 62,500 Baud Protocol](sci-7812-and-62500-protocol) — Two-speed `8N1` bus framing, `0x12` `SetupHiSpeedDataTransfer`, SMEC `0xF2` vs. SBEC `0xF6` `FastDataOutputAddressTable`, `LM` `976` baud wake, and `12 ms` Dead-Cell Quarantine.
+- [DRB-II Commands & Prompts](drb-ii-commands-and-prompts) — `DRBFunctionTable` (`0x10`–`0x1C`/`0x23`), `DRBMemoryTable`, `mprxref` `402`-variable / `10`-protocol cross-reference, and `ERR0`–`ERR3` / `SW1`–`SW2` / `PIA1`–`PIA2` / `IPL1`–`IPL2` bitfields.
+- [Fuel & Spark Math: BATOFF, PEFTBL & WOTTBL](fuel-and-spark-math-peftbl-wottbl) — `6803` / `68HC11` `uint8`/`uint16` fixed-point fuel pulse width, dwell, `2-bar -> 3-bar` MAP scaling invariants, and `$FFC0`–`$FFFF` / `<= 11 ms` safety gates.
 
 ## Related Categories
 
-- [Wiki Home](Home.md)
-- [ECU Families Overview](ecu-families-overview.md)
-- [Hardware Bench Overview](hardware-bench-overview.md)
+- [Wiki Home](Home)
+- [ECU Families Overview](ecu-families-overview)
+- [Hardware Bench Overview](hardware-bench-overview)

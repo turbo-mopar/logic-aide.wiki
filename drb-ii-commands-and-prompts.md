@@ -102,7 +102,7 @@ From `mprbitsettings.csv`, live fault registers `ERR0`–`ERR3` (`ItemNum 174..1
 
 ## Related Pages
 
-- [Chrysler SCI 7812.5 & 62,500 Baud Serial Protocol](sci-7812-and-62500-protocol.md)
-- [ROM Architecture & SCI Protocol Overview](rom-and-sci-overview.md)
-- [ECU Families Overview](ecu-families-overview.md)
-- [Wiki Home](Home.md)
+- [Chrysler SCI 7812.5 & 62,500 Baud Serial Protocol](sci-7812-and-62500-protocol)
+- [ROM Architecture & SCI Protocol Overview](rom-and-sci-overview)
+- [ECU Families Overview](ecu-families-overview)
+- [Wiki Home](Home)

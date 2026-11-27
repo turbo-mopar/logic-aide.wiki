@@ -78,5 +78,5 @@ flowchart LR
 
 ## Related Documentation
 
-- [Turbocharger & Airflow Engineering Overview](turbo-and-airflow-overview.md)
-- [Wiki Home](Home.md)
+- [Turbocharger & Airflow Engineering Overview](turbo-and-airflow-overview)
+- [Wiki Home](Home)

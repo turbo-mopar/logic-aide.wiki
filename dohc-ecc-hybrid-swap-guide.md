@@ -76,13 +76,13 @@ Every `HYBRID_MACHINING_REQUIRED` build in `profiles/examples/csx_89_neon_dohc.j
 ### 4. `SMEC`/`SBEC` Hall Sync & `CCW` `PEFTBL` Rotation (`smec_sbec_crank_cam_hall_sync`, `ccw_peftbl_cam_peak_rotation`)
 
 - **Crank/Cam Sync (`smec_sbec_crank_cam_hall_sync`)**: When retaining `1988–1993` `SMEC` or `SBEC` electronics, Hall-effect crank reference and cam sync edges must align with the distributor/DIS phase expected by `IC1` / `SwitchPortAccessReg` so ignition dwell (`OC5`) and injector bank scheduling remain phase-locked.
-- **Volumetric Shift (`ccw_peftbl_cam_peak_rotation`)**: Flowbench measurements (`28.0 inH2O` / `6.97 kPa`, [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas.md)) show stock `8V` `#782` swirl heads stall near `126.00 CFM` (`59.465 L/s`) at `0.50"`, causing stock `PEFTBL_PumpingEfficiency` (`0xE9` / `~91%` mid-RPM) to taper to `0xA6` (`~65%`) near redline. A `16V` DOHC `ECC`/`EDZ` head breathes far higher past `5500–7400 RPM`, requiring **counter-clockwise (`CCW`) `PEFTBL` cam-peak rotation**—trimming mid-RPM cells and lifting upper-RPM breakpoints—while scaling `WOTTBL_FuelFullThrottle` and effective injector flow (e.g., `80.0 lb/hr` rated / `89.96 lb/hr` effective at `55.0 psi` in `csx_89_neon_dohc.json`) so fuel demand never clips at the `0xFF` unsigned `PEFTBL` byte limit.
+- **Volumetric Shift (`ccw_peftbl_cam_peak_rotation`)**: Flowbench measurements (`28.0 inH2O` / `6.97 kPa`, [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas)) show stock `8V` `#782` swirl heads stall near `126.00 CFM` (`59.465 L/s`) at `0.50"`, causing stock `PEFTBL_PumpingEfficiency` (`0xE9` / `~91%` mid-RPM) to taper to `0xA6` (`~65%`) near redline. A `16V` DOHC `ECC`/`EDZ` head breathes far higher past `5500–7400 RPM`, requiring **counter-clockwise (`CCW`) `PEFTBL` cam-peak rotation**—trimming mid-RPM cells and lifting upper-RPM breakpoints—while scaling `WOTTBL_FuelFullThrottle` and effective injector flow (e.g., `80.0 lb/hr` rated / `89.96 lb/hr` effective at `55.0 psi` in `csx_89_neon_dohc.json`) so fuel demand never clips at the `0xFF` unsigned `PEFTBL` byte limit.
 
 ## Related Pages
 
-- [Drivetrain & Engine Swap Compatibility Overview](drivetrain-and-swaps-overview.md)
-- [Chrysler FWD Transaxles: A555, A568, A413 Ratios & Helical LSD QC](a555-a568-a413-transaxles.md)
-- [68HC11 / 6803 Fuel & Spark Math: BATOFF, PEFTBL, WOTTBL & MAP Scaling](fuel-and-spark-math-peftbl-wottbl.md)
-- [Cylinder Head & Intake Manifold Flowbench Atlas](cylinder-head-flowbench-atlas.md)
-- [1988–1989 Chrysler SMEC (Motorola 68HC11 Dual-Board) Reference](smec-68hc11.md)
-- [Wiki Home](Home.md)
+- [Drivetrain & Engine Swap Compatibility Overview](drivetrain-and-swaps-overview)
+- [Chrysler FWD Transaxles: A555, A568, A413 Ratios & Helical LSD QC](a555-a568-a413-transaxles)
+- [68HC11 / 6803 Fuel & Spark Math: BATOFF, PEFTBL, WOTTBL & MAP Scaling](fuel-and-spark-math-peftbl-wottbl)
+- [Cylinder Head & Intake Manifold Flowbench Atlas](cylinder-head-flowbench-atlas)
+- [1988–1989 Chrysler SMEC (Motorola 68HC11 Dual-Board) Reference](smec-68hc11)
+- [Wiki Home](Home)

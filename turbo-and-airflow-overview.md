@@ -16,12 +16,12 @@ This category houses the **Wave A verified** thermodynamic and airflow reference
 
 ## Wave A Reference Articles
 
-- [OEM Chrysler Turbos](oem-chrysler-turbos.md) — Factory Chrysler turbocharger wheel specs, housings, and swap envelopes
-- [TurboCalc Compressor Catalog](turbocalc-compressor-catalog.md) — Live catalog telemetry, 4-point affine pixel-to-physical math, and `NIST SP 811` air density conversions
-- [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas.md) — Verified intake/exhaust CFM flowbench profiles and injector scaling baselines
+- [OEM Chrysler Turbos](oem-chrysler-turbos) — Factory Chrysler turbocharger wheel specs, housings, and swap envelopes
+- [TurboCalc Compressor Catalog](turbocalc-compressor-catalog) — Live catalog telemetry, 4-point affine pixel-to-physical math, and `NIST SP 811` air density conversions
+- [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas) — Verified intake/exhaust CFM flowbench profiles and injector scaling baselines
 
 ## Related Categories
 
-- [Wiki Home](Home.md)
-- [Drivetrain & Swaps Overview](drivetrain-and-swaps-overview.md)
-- [ROM & SCI Protocol Overview](rom-and-sci-overview.md)
+- [Wiki Home](Home)
+- [Drivetrain & Swaps Overview](drivetrain-and-swaps-overview)
+- [ROM & SCI Protocol Overview](rom-and-sci-overview)

@@ -90,9 +90,9 @@ flowchart TD
 
 ## Related Pages
 
-- [Chrysler SBEC & SBEC-II (`68HC11`) ECU Architecture](sbec-68hc11.md)
-- [ECU Families Overview](ecu-families-overview.md)
-- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview.md)
-- [ROM & SCI Protocol Overview](rom-and-sci-overview.md)
-- [Hardware Bench Overview](hardware-bench-overview.md)
-- [Wiki Home](Home.md)
+- [Chrysler SBEC & SBEC-II (`68HC11`) ECU Architecture](sbec-68hc11)
+- [ECU Families Overview](ecu-families-overview)
+- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview)
+- [ROM & SCI Protocol Overview](rom-and-sci-overview)
+- [Hardware Bench Overview](hardware-bench-overview)
+- [Wiki Home](Home)

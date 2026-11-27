@@ -67,7 +67,7 @@ In high-speed `62,500` baud mode, **`XmitRequestedRamLocation`** inspects incomi
 - **`2.2L` / `2.5L` Calibration Flags**: `smec_88_89_v19` templates (`T-SMEC_22_*`, `T-SMEC_25_*`) use `CONFIG` / `OPTION` flags and `2-bar` / `3-bar` `MAP` scaling constants so identical firmware handles `2.2L` / `2.5L` `MTX`/`ATX` Turbo I/II builds without cross-family table mixing.
 
 > [!WARNING]
-> **Critical SMEC `Pin 11` Power Short Hazard**: Never energize `+12V` or `~21V` bootstrap power on `Pin 11` without first confirming controller generation and performing a disconnected-ECU ohmmeter continuity check against `Pin 12` / battery negative. Consult **[Pin 11 Safety Matrix](pin-11-safety-matrix.md)** before any harness probing.
+> **Critical SMEC `Pin 11` Power Short Hazard**: Never energize `+12V` or `~21V` bootstrap power on `Pin 11` without first confirming controller generation and performing a disconnected-ECU ohmmeter continuity check against `Pin 12` / battery negative. Consult **[Pin 11 Safety Matrix](pin-11-safety-matrix)** before any harness probing.
 
 ```mermaid
 flowchart LR
@@ -89,10 +89,10 @@ flowchart LR
 
 ## Related Pages
 
-- [Pin 11 Safety Matrix](pin-11-safety-matrix.md)
-- [Chrysler LM / PM 6803 Reference (1984–1987)](lm-pm-6803.md)
-- [ECU Families Overview](ecu-families-overview.md)
-- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview.md)
-- [ROM Architecture & SCI Protocol Overview](rom-and-sci-overview.md)
-- [Hardware Bench Overview](hardware-bench-overview.md)
-- [Wiki Home](Home.md)
+- [Pin 11 Safety Matrix](pin-11-safety-matrix)
+- [Chrysler LM / PM 6803 Reference (1984–1987)](lm-pm-6803)
+- [ECU Families Overview](ecu-families-overview)
+- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview)
+- [ROM Architecture & SCI Protocol Overview](rom-and-sci-overview)
+- [Hardware Bench Overview](hardware-bench-overview)
+- [Wiki Home](Home)

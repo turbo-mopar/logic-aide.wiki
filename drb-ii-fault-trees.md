@@ -80,7 +80,7 @@ flowchart TD
 ---
 
 ## Related Pages
-- [60-Way SMEC & SBEC Connector Atlas](60-way-connector-atlas.md)
-- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](../rom-and-sci/sci-7812-and-62500-protocol.md)
-- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview.md)
-- [Wiki Home](Home.md)
+- [60-Way SMEC & SBEC Connector Atlas](60-way-connector-atlas)
+- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](sci-7812-and-62500-protocol)
+- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview)
+- [Wiki Home](Home)

@@ -4,7 +4,7 @@ This reference covers two bench and auxiliary signal-conditioning assemblies doc
 
 > [!CAUTION]
 > **Hardware Deadbolt & Isolation Boundary**:
-> Never connect an unprotected `3.3 V` or `5 V` USB-UART adapter to Chrysler `60-way` SCI or ignition lines without verified optical isolation (`4N25`), series current-limiting, and `5.1 V` Zener clamping (`1N4733A-TR`). Always perform the `Pin 11` / `Pin 25` / `Pin 45` DMM verification in [Pin 11 Safety Matrix](pin-11-safety-matrix.md) prior to harness attachment.
+> Never connect an unprotected `3.3 V` or `5 V` USB-UART adapter to Chrysler `60-way` SCI or ignition lines without verified optical isolation (`4N25`), series current-limiting, and `5.1 V` Zener clamping (`1N4733A-TR`). Always perform the `Pin 11` / `Pin 25` / `Pin 45` DMM verification in [Pin 11 Safety Matrix](pin-11-safety-matrix) prior to harness attachment.
 
 ---
 
@@ -134,8 +134,8 @@ flowchart LR
 
 ## Related Pages
 
-- [Hardware Bench Overview](hardware-bench-overview.md)
-- [SMEC `28C256` & Bank-Switched Socket Notes](smec-28c256-read-only-socket-notes.md)
-- [60-Way Harness Pin 11 Safety Matrix](pin-11-safety-matrix.md)
-- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](../rom-and-sci/sci-7812-and-62500-protocol.md)
-- [Wiki Home](Home.md)
+- [Hardware Bench Overview](hardware-bench-overview)
+- [SMEC `28C256` & Bank-Switched Socket Notes](smec-28c256-read-only-socket-notes)
+- [60-Way Harness Pin 11 Safety Matrix](pin-11-safety-matrix)
+- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](sci-7812-and-62500-protocol)
+- [Wiki Home](Home)

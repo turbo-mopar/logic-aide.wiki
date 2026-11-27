@@ -67,5 +67,5 @@ The accompanying VE reference (`2.5 L`, `4 cyl`, `52.3 lb/hr @ 55.0 psi` injecto
 
 ## Related Documentation
 
-- [Turbocharger & Airflow Engineering Overview](turbo-and-airflow-overview.md)
-- [Wiki Home](Home.md)
+- [Turbocharger & Airflow Engineering Overview](turbo-and-airflow-overview)
+- [Wiki Home](Home)

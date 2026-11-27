@@ -63,8 +63,8 @@ flowchart LR
   - **Charge-Temp Polarity (`AIRTMP`)**: All three families index `AIRTMP_FuelEnrichmentFromChargeTemp` by unfiltered charge-temp NTC voltage (`0–5 V`), where **higher voltage represents colder intake air** (`1.00–1.996` enrichment factor).
   - **Selective Bank Enrichment (`LM 6803`)**: `T-LMv13` (`L3756–L3769`, `L4349–L4363`) computes `BankEnrichmentFactor` from `SBNRMP` (MAP) and `SBNRRP` (RPM) to trim individual cylinder banks (`SBNRBS_BankSelect`), whereas `SMEC`/`SBEC` apply `SumOfFuelModifiers_HB` uniformly after `PEFTBL`.
 - **8V Flowbench vs. `ECC`/`EDZ` CCW Cam-Peak Shift**:
-  - Normalized `28.0 inH2O` (`6.97 kPa`) bench curves (`profiles/presets/cylinder_head_flowbench.json`, [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas.md)) show stock `2.5L` `#782` swirl castings stalling around `126.00 CFM` (`59.465 L/s`) intake at `0.50"`, whereas ported `#445` G-head and swirl heads flow `187.00–195.40 CFM`. Stock `PEFTBL` reflects this 8V SOHC volumetric curve: peaking mid-RPM (`0xE9` / `~91%`) and rolling down to `0xA6` (`~65%`) near redline.
-  - Swapping a `2.0L ECC` or `2.4L EDZ`/SRT-4 `16V` DOHC head onto a `2.2L`/`2.5L` K-block (`HYBRID_MACHINING_REQUIRED`, [Drivetrain & Swaps Overview](drivetrain-and-swaps-overview.md)) extends high-RPM breathing and rotates the `PEFTBL` peak counter-clockwise (`ccw_peftbl_cam_peak_rotation` in `profiles/examples/csx_89_neon_dohc.json`).
+  - Normalized `28.0 inH2O` (`6.97 kPa`) bench curves (`profiles/presets/cylinder_head_flowbench.json`, [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas)) show stock `2.5L` `#782` swirl castings stalling around `126.00 CFM` (`59.465 L/s`) intake at `0.50"`, whereas ported `#445` G-head and swirl heads flow `187.00–195.40 CFM`. Stock `PEFTBL` reflects this 8V SOHC volumetric curve: peaking mid-RPM (`0xE9` / `~91%`) and rolling down to `0xA6` (`~65%`) near redline.
+  - Swapping a `2.0L ECC` or `2.4L EDZ`/SRT-4 `16V` DOHC head onto a `2.2L`/`2.5L` K-block (`HYBRID_MACHINING_REQUIRED`, [Drivetrain & Swaps Overview](drivetrain-and-swaps-overview)) extends high-RPM breathing and rotates the `PEFTBL` peak counter-clockwise (`ccw_peftbl_cam_peak_rotation` in `profiles/examples/csx_89_neon_dohc.json`).
 - **8-Bit Saturation Clamps**: Stock `PEFTBL` elements are unsigned bytes (`0..255`, representing `0..99.6%` or `0..100%`). Commanded `16V` top-end VE cannot exceed `0xFF` in stock `PEFTBL` math without wrapping or clipping; excess airflow demand must be absorbed into `WOTTBL`/`MAPTBL` or base injector scale (unless running an explicit `150%` `PEFTBL` code patch).
 
 | Controller Calibration | `PEFTBL` Breakpoints | Peak `PEFTBL` Byte (`~%`) | High-RPM Tail Byte (`~%`) |
@@ -114,5 +114,5 @@ flowchart LR
 
 ## Related Pages
 
-- [ROM & SCI Overview](rom-and-sci-overview.md) | [SCI 7812.5 & 62,500 Baud Protocol](sci-7812-and-62500-protocol.md)
-- [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas.md) | [Drivetrain & Swaps Overview](drivetrain-and-swaps-overview.md)
+- [ROM & SCI Overview](rom-and-sci-overview) | [SCI 7812.5 & 62,500 Baud Protocol](sci-7812-and-62500-protocol)
+- [Cylinder Head Flowbench Atlas](cylinder-head-flowbench-atlas) | [Drivetrain & Swaps Overview](drivetrain-and-swaps-overview)

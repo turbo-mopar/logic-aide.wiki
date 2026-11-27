@@ -76,8 +76,8 @@ $$v_{\text{mph}} = \frac{\text{RPM} \cdot C_{\text{tire, in}} \cdot 60}{G_i \cdo
 
 ## Related Pages
 
-- [Drivetrain & Engine Swap Compatibility Overview](drivetrain-and-swaps-overview.md)
-- [16V DOHC ECC / EDZ Hybrid Swap & K-Block Machining Guide](dohc-ecc-hybrid-swap-guide.md)
-- [68HC11 / 6803 Fuel & Spark Math: BATOFF, PEFTBL, WOTTBL & MAP Scaling](fuel-and-spark-math-peftbl-wottbl.md)
-- [1988–1989 Chrysler SMEC (Motorola 68HC11 Dual-Board) Reference](smec-68hc11.md)
-- [Wiki Home](Home.md)
+- [Drivetrain & Engine Swap Compatibility Overview](drivetrain-and-swaps-overview)
+- [16V DOHC ECC / EDZ Hybrid Swap & K-Block Machining Guide](dohc-ecc-hybrid-swap-guide)
+- [68HC11 / 6803 Fuel & Spark Math: BATOFF, PEFTBL, WOTTBL & MAP Scaling](fuel-and-spark-math-peftbl-wottbl)
+- [1988–1989 Chrysler SMEC (Motorola 68HC11 Dual-Board) Reference](smec-68hc11)
+- [Wiki Home](Home)

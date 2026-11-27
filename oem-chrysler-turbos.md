@@ -44,6 +44,6 @@ flowchart LR
 
 ## Related Pages
 
-- [Turbo & Airflow Overview](turbo-and-airflow-overview.md)
-- [Wiki Home](Home.md)
-- [ECU Families Overview](ecu-families-overview.md)
+- [Turbo & Airflow Overview](turbo-and-airflow-overview)
+- [Wiki Home](Home)
+- [ECU Families Overview](ecu-families-overview)

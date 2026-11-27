@@ -3,7 +3,7 @@
 This category covers physical bench-test fixtures, adapter bills of materials (BOMs), and offline validation tooling used alongside LogicAIDE's read-only simulation pipeline.
 
 > [!CAUTION]
-> **Hardware Deadbolt & Pin 11 Isolation Reminder**: LogicAIDE agents and automated scripts are strictly read-only regarding physical programmers, emulators (`ostrich2`, `minipro`), and live USB-serial / COM port interfaces. Bench artifacts are staged offline under `staging/candidates/<build_id>/` with SHA-256 verification and safety-gate sign-off before any manual operator bench transfer. Before probing or connecting any `60-way` harness, perform the ignition-`OFF` DMM isolation check: `Pin 11` to `Pin 12` and chassis ground MUST read `OL` (`> 10 MOhm`) to rule out an `SBEC` `Z12` direct ground short (see [Pin 11 Safety Matrix](pin-11-safety-matrix.md)).
+> **Hardware Deadbolt & Pin 11 Isolation Reminder**: LogicAIDE agents and automated scripts are strictly read-only regarding physical programmers, emulators (`ostrich2`, `minipro`), and live USB-serial / COM port interfaces. Bench artifacts are staged offline under `staging/candidates/<build_id>/` with SHA-256 verification and safety-gate sign-off before any manual operator bench transfer. Before probing or connecting any `60-way` harness, perform the ignition-`OFF` DMM isolation check: `Pin 11` to `Pin 12` and chassis ground MUST read `OL` (`> 10 MOhm`) to rule out an `SBEC` `Z12` direct ground short (see [Pin 11 Safety Matrix](pin-11-safety-matrix)).
 
 ## Verified Bench Modules
 
@@ -16,11 +16,11 @@ This category covers physical bench-test fixtures, adapter bills of materials (B
 
 ## Verified Wave C Reference Articles
 
-- [SMEC 28C256 & Bank-Switched Socket Read-Only Hardware Notes](smec-28c256-read-only-socket-notes.md) — `SECURITY.md` Pin 11 / variant pin pre-connect gates, `SST27SF020` bank-switch and Ostrich 2.0 alignment, and `28C256-150I` + `74HC00` adapter BOMs.
-- [SCI, Knock Box Conditioning & Waste-Spark DIS Adaptor Hardware Notes](knock-and-dis-conditioning.md) — `4N25` / `1N4733A-TR` / `LM2907` SCI & Knock Conditioning BOMs, `Knock_Board` firmware math, and `PIC12F629` / `PIC16F690` Waste-Spark DIS Adaptor notes.
+- [SMEC 28C256 & Bank-Switched Socket Read-Only Hardware Notes](smec-28c256-read-only-socket-notes) — `SECURITY.md` Pin 11 / variant pin pre-connect gates, `SST27SF020` bank-switch and Ostrich 2.0 alignment, and `28C256-150I` + `74HC00` adapter BOMs.
+- [SCI, Knock Box Conditioning & Waste-Spark DIS Adaptor Hardware Notes](knock-and-dis-conditioning) — `4N25` / `1N4733A-TR` / `LM2907` SCI & Knock Conditioning BOMs, `Knock_Board` firmware math, and `PIC12F629` / `PIC16F690` Waste-Spark DIS Adaptor notes.
 
 ## Related Categories
 
-- [Wiki Home](Home.md)
-- [ROM & SCI Protocol Overview](rom-and-sci-overview.md)
-- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview.md)
+- [Wiki Home](Home)
+- [ROM & SCI Protocol Overview](rom-and-sci-overview)
+- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview)

@@ -18,11 +18,11 @@ Chrysler `2.2L`, `2.5L`, `2.0L ECC`/`ECB`, and `2.4L EDZ`/SRT-4 blocks share **`
 
 ## Verified Wave C Reference Articles
 
-- [16V DOHC ECC / EDZ Hybrid Swap & K-Block Machining Guide](dohc-ecc-hybrid-swap-guide.md) — `4.00 in` bore-center compatibility tiers, external `-4AN`/`-12AN` oiling & coolant routing, the 7 `HYBRID_MACHINING_REQUIRED` checklist keys, and SMEC/SBEC Hall-sync + `PEFTBL` calibration notes.
-- [Chrysler FWD Transaxles: A555, A568, A413 Ratios, Rollout Math & Helical LSD QC](a555-a568-a413-transaxles.md) — Assembly-tag gear ratio matrix (`A460`, `A525`, `A555`, `A568`, `NV-T350`, `A413`/`31TH`, `A604`), `k_load = 0.97` rollout `MPH` inference, `P4349444` girdle, and helical LSD pre-install QC.
+- [16V DOHC ECC / EDZ Hybrid Swap & K-Block Machining Guide](dohc-ecc-hybrid-swap-guide) — `4.00 in` bore-center compatibility tiers, external `-4AN`/`-12AN` oiling & coolant routing, the 7 `HYBRID_MACHINING_REQUIRED` checklist keys, and SMEC/SBEC Hall-sync + `PEFTBL` calibration notes.
+- [Chrysler FWD Transaxles: A555, A568, A413 Ratios, Rollout Math & Helical LSD QC](a555-a568-a413-transaxles) — Assembly-tag gear ratio matrix (`A460`, `A525`, `A555`, `A568`, `NV-T350`, `A413`/`31TH`, `A604`), `k_load = 0.97` rollout `MPH` inference, `P4349444` girdle, and helical LSD pre-install QC.
 
 ## Related Categories
 
-- [Wiki Home](Home.md)
-- [Turbo & Airflow Overview](turbo-and-airflow-overview.md)
-- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview.md)
+- [Wiki Home](Home)
+- [Turbo & Airflow Overview](turbo-and-airflow-overview)
+- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview)

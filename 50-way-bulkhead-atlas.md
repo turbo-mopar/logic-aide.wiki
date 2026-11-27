@@ -85,8 +85,8 @@ flowchart LR
 ---
 
 ## Related Pages
-- [60-Way SMEC & SBEC Connector Atlas](60-way-connector-atlas.md)
-- [DRB-II Error Registers & Fault Trees](drb-ii-fault-trees.md)
-- [LM & PM 6803 Reference](lm-pm-6803.md)
-- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview.md)
-- [Wiki Home](Home.md)
+- [60-Way SMEC & SBEC Connector Atlas](60-way-connector-atlas)
+- [DRB-II Error Registers & Fault Trees](drb-ii-fault-trees)
+- [LM & PM 6803 Reference](lm-pm-6803)
+- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview)
+- [Wiki Home](Home)

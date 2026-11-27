@@ -4,7 +4,7 @@ Chrysler introduced the **`60-Way` rectangular bulkhead ECU connector** with the
 
 > [!CAUTION]
 > **Mandatory Pre-Connect `DMM` Gate (`Pin 11`, `Pins 2/3`, `Pins 25/45`)**:
-> Never cross-plug an `SMEC` and `SBEC` unit or apply `+12 V`/`~21 V` bootstrap power to **`Pin 11`** without running the `DMM` resistance check against **`Pin 12`** (`Z12` Ground on `SBEC_90_93`) and confirming `Pin 2`, `Pin 3`, `Pin 25`, and `Pin 45` against the vehicle's exact model-year FSM. See [Pin 11 Safety Matrix](pin-11-safety-matrix.md).
+> Never cross-plug an `SMEC` and `SBEC` unit or apply `+12 V`/`~21 V` bootstrap power to **`Pin 11`** without running the `DMM` resistance check against **`Pin 12`** (`Z12` Ground on `SBEC_90_93`) and confirming `Pin 2`, `Pin 3`, `Pin 25`, and `Pin 45` against the vehicle's exact model-year FSM. See [Pin 11 Safety Matrix](pin-11-safety-matrix).
 
 ---
 
@@ -113,8 +113,8 @@ flowchart LR
 ---
 
 ## Related Pages
-- [50-Way Firewall Bulkhead & 40-Way Atlas](50-way-bulkhead-atlas.md)
-- [Pin 11 Safety Matrix & Pre-Connect Gate](pin-11-safety-matrix.md)
-- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](../rom-and-sci/sci-7812-and-62500-protocol.md)
-- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview.md)
-- [Wiki Home](Home.md)
+- [50-Way Firewall Bulkhead & 40-Way Atlas](50-way-bulkhead-atlas)
+- [Pin 11 Safety Matrix & Pre-Connect Gate](pin-11-safety-matrix)
+- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](sci-7812-and-62500-protocol)
+- [Wiring Bulkheads & Diagnostics Overview](wiring-and-diagnostics-overview)
+- [Wiki Home](Home)

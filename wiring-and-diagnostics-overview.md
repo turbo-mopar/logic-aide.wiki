@@ -7,15 +7,15 @@ This portal documents verified Chrysler controller bulkhead connectors (`40-way`
 
 ## Verified Reference Articles
 
-- [`60-Way SMEC & SBEC Connector Atlas (1988–1993)`](60-way-connector-atlas.md) — `1988 P-Body SMEC` (`60-Way` `1-xx` + `14-Way` `2-xx`) vs. `1990–1993 SBEC/SBEC-II`, highlighting `Pin 2/3`, `Pin 11/12`, `Pin 25/51`, and `Pin 45` (`C20` vs. `D20`).
-- [`50-Way Bulkhead & 1984 40-Way Firewall Disconnect Atlas`](50-way-bulkhead-atlas.md) — Complete `1–50` cavity cross-reference (`87 G`, `88 K/P/D`, `89 G`, `89 S-Body Mini` `CCD Bus`) vs. `1984 L-Body` `40-Way` (`8-612`).
-- [`Chrysler DRB-II Error Registers & Fault Isolation Trees (Codes 11–55)`](drb-ii-fault-trees.md) — Complete `Code 11`–`Code 55` map, `SMEC` (`$001E`–`$0025`) vs. `SBEC` (`$001F`–`$0026`) `+1` zero-page shift, `0x10`–`0x17` `DRB` subcommands, and Mermaid isolation tree.
+- [`60-Way SMEC & SBEC Connector Atlas (1988–1993)`](60-way-connector-atlas) — `1988 P-Body SMEC` (`60-Way` `1-xx` + `14-Way` `2-xx`) vs. `1990–1993 SBEC/SBEC-II`, highlighting `Pin 2/3`, `Pin 11/12`, `Pin 25/51`, and `Pin 45` (`C20` vs. `D20`).
+- [`50-Way Bulkhead & 1984 40-Way Firewall Disconnect Atlas`](50-way-bulkhead-atlas) — Complete `1–50` cavity cross-reference (`87 G`, `88 K/P/D`, `89 G`, `89 S-Body Mini` `CCD Bus`) vs. `1984 L-Body` `40-Way` (`8-612`).
+- [`Chrysler DRB-II Error Registers & Fault Isolation Trees (Codes 11–55)`](drb-ii-fault-trees) — Complete `Code 11`–`Code 55` map, `SMEC` (`$001E`–`$0025`) vs. `SBEC` (`$001F`–`$0026`) `+1` zero-page shift, `0x10`–`0x17` `DRB` subcommands, and Mermaid isolation tree.
 
 ## Related Categories
 
-- [Wiki Home](Home.md)
-- [Pin 11 Safety Matrix](pin-11-safety-matrix.md)
-- [ECU Families Overview](ecu-families-overview.md)
-- [ROM & SCI Protocol Overview](rom-and-sci-overview.md)
-- [Hardware Bench Overview](hardware-bench-overview.md)
+- [Wiki Home](Home)
+- [Pin 11 Safety Matrix](pin-11-safety-matrix)
+- [ECU Families Overview](ecu-families-overview)
+- [ROM & SCI Protocol Overview](rom-and-sci-overview)
+- [Hardware Bench Overview](hardware-bench-overview)
 

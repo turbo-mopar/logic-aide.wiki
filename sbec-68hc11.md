@@ -3,7 +3,7 @@
 The **Single Board Engine Controller (`SBEC`, `1990–1991`)** and **SBEC-II (`1992–1993+`)** consolidated Chrysler's earlier dual-board `1988–1989` SMEC logic and power stages onto a single conformal-potted printed circuit board inside an engine-bay aluminum housing with a unified **60-way** harness connector.
 
 > [!CAUTION]
-> **Hardware Deadbolt & Pin 11 Hazard**: LogicAIDE agents operate strictly read-only on `32 KB` binaries staged under `staging/candidates/`. Never energize or cross-plug a `60-way` SBEC harness without first completing the [Pin 11 Safety Matrix](pin-11-safety-matrix.md) DMM isolation check (`Pin 11` is grounded on SBEC harnesses).
+> **Hardware Deadbolt & Pin 11 Hazard**: LogicAIDE agents operate strictly read-only on `32 KB` binaries staged under `staging/candidates/`. Never energize or cross-plug a `60-way` SBEC harness without first completing the [Pin 11 Safety Matrix](pin-11-safety-matrix) DMM isolation check (`Pin 11` is grounded on SBEC harnesses).
 
 ## 1. Hardware & Memory Layout (`sbec_90_93_v3_1`)
 
@@ -74,7 +74,7 @@ Calibration templates between `T-SMEC` and `T-SBEC` are **not interchangeable** 
 
 When adapting a `1988–1989` SMEC chassis to a `1990–1993` SBEC/SBEC-II controller (or swapping between `1991` SBEC and `1992` SBEC-II), verify every critical `60-way` cavity against the vehicle FSM before key-on:
 
-1. **Pin 11 Ground vs. SMEC Bootstrap Hazard**: `1990–1993` SBEC/SBEC-II harnesses tie **both `Pin 11` and `Pin 12` (`Z12 16BK/TN`)** directly to Power Ground. Unmodified/flashable SMEC harnesses leave `Pin 11` blank or wired to `+12V`/`~21V` bootstrap. Always verify `Pin 11` resistance before plugging in any controller; see [Pin 11 Safety Matrix](pin-11-safety-matrix.md).
+1. **Pin 11 Ground vs. SMEC Bootstrap Hazard**: `1990–1993` SBEC/SBEC-II harnesses tie **both `Pin 11` and `Pin 12` (`Z12 16BK/TN`)** directly to Power Ground. Unmodified/flashable SMEC harnesses leave `Pin 11` blank or wired to `+12V`/`~21V` bootstrap. Always verify `Pin 11` resistance before plugging in any controller; see [Pin 11 Safety Matrix](pin-11-safety-matrix).
 2. **`Pin 2` / `Pin 3` Sensor & ASD Reassignment**: On `1990–1993` SBEC/SBEC-II, **`Pin 2`** carries `CTS` (`K02 20TN/BK`) and **`Pin 3`** carries `Fuel Pump / ASD` (`A14 16RD/WT`), whereas Knock/Detonation moves to **`Pin 42`** (`K42 18BK/LG`). On early `1988–1989` Turbo SMEC harnesses, `Pin 2` carries Knock and `Pin 3` carries `CTS`.
 3. **`5V` Sensor Supply, Logic Returns & `8V` Supply**: Confirm **`Pin 6`** (`K06 18VT/WT`, regulated `+5.0 V` for MAP & TPS), **`Pin 4`** (`K04 18BK/LB`, sensor logic return), **`Pin 5`** (`Z11 16BK/WT`, signal ground), and **`Pin 7`** (`K07 18OR`, `8V` Hall/pickup supply) show clean continuity without shorts to battery `+12V` or chassis ground.
 4. **AIS Stepper & SCI Cavities**: SBEC drives the 4-wire bipolar AIS stepper on **`Pin 39`** (`K39`, #3), **`Pin 40`** (`K40`, #1), **`Pin 59`** (`K59`, #4), and **`Pin 60`** (`K60`, #2). SCI telemetry resides on **`Pin 25`** (`D21 20PK`, TX) and **`Pin 45`** (`D20 20LG`, RX)—verify `Pin 45` is not `C20` A/C clutch on early `1988–89` Turbo I harnesses.
@@ -87,9 +87,9 @@ When adapting a `1988–1989` SMEC chassis to a `1990–1993` SBEC/SBEC-II contr
 
 ## Related Pages
 
-- [Pin 11 Safety Matrix](pin-11-safety-matrix.md)
-- [ECU Families Overview](ecu-families-overview.md)
-- [ROM & SCI Protocol Overview](rom-and-sci-overview.md)
-- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview.md)
-- [Hardware Bench Overview](hardware-bench-overview.md)
-- [Wiki Home](Home.md)
+- [Pin 11 Safety Matrix](pin-11-safety-matrix)
+- [ECU Families Overview](ecu-families-overview)
+- [ROM & SCI Protocol Overview](rom-and-sci-overview)
+- [Wiring & Diagnostics Overview](wiring-and-diagnostics-overview)
+- [Hardware Bench Overview](hardware-bench-overview)
+- [Wiki Home](Home)

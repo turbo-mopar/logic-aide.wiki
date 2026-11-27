@@ -17,13 +17,13 @@ Before inspecting, opening, or bench-connecting any `60-way` Chrysler SMEC logic
    - On `1990–1993` **SBEC / SBEC-II** harnesses, **`Pin 11` AND `Pin 12` are both bonded directly to `Z12 16BK/TN` Power Ground**. Energizing `+12 V` or `~21 V` onto `Pin 11`—or plugging a Pin-11-biased SMEC onto an SBEC harness—causes an immediate **direct ground short**, risking melted harness insulation and destroyed PCB traces.
 2. **Pre-Connect DMM Ohmmeter Isolation Check (Ignition `OFF`, ECU Unplugged)**:
    - Measure resistance across harness **`Pin 11` to `Pin 12`** and **`Pin 11` to chassis/battery negative ground**.
-   - A safe SMEC harness MUST read **`OL` (`> 10 MOhm`)**. Any continuity (`< 100 kOhm`) confirms a grounded `SBEC` `Z12` circuit and enforces a **HARD STOP** (see [Pin 11 Safety Matrix](pin-11-safety-matrix.md)).
+   - A safe SMEC harness MUST read **`OL` (`> 10 MOhm`)**. Any continuity (`< 100 kOhm`) confirms a grounded `SBEC` `Z12` circuit and enforces a **HARD STOP** (see [Pin 11 Safety Matrix](pin-11-safety-matrix)).
 3. **Variant Pin Verification (`Pin 2`, `Pin 3`, `Pin 25`, `Pin 45`)**:
-   - Verify exact model-year FSM assignments before probing: early Turbo SMECs swap `Pin 2` (Knock) / `Pin 3` (`CTS`) relative to SBEC `Pin 2` (`CTS`) / `Pin 3` (`A14` Fuel Pump/ASD), and early Turbo I harnesses may leave `Pin 25` (`SCI TX`) blank or wire `Pin 45` to `C20` A/C clutch (`+12 V`) instead of `SCI RX` (see [SCI Protocol](sci-7812-and-62500-protocol.md)).
+   - Verify exact model-year FSM assignments before probing: early Turbo SMECs swap `Pin 2` (Knock) / `Pin 3` (`CTS`) relative to SBEC `Pin 2` (`CTS`) / `Pin 3` (`A14` Fuel Pump/ASD), and early Turbo I harnesses may leave `Pin 25` (`SCI TX`) blank or wire `Pin 45` to `C20` A/C clutch (`+12 V`) instead of `SCI RX` (see [SCI Protocol](sci-7812-and-62500-protocol)).
 4. **SMEC Potting Toxic Fume Ventilation Warning**:
    - Stock `1988–1989` SMEC logic boards are encapsulated in elastomer potting compound that **emits toxic fumes when heated with a soldering iron**. Work only under active fume extraction / ventilation and avoid inhaling solder smoke.
 5. **Power Module Mezzanine Clearance Warning**:
-   - The SMEC **Power PCB** stacks directly above the Logic PCB via a `14-pin` internal mezzanine header ([SMEC 68HC11 Reference](smec-68hc11.md)). Stacking a `DIP` socket + EEPROM + `74HC00` or tall Ostrich 2.0 header on top of the EPROM site interferes mechanically with the Power Module. Use low-profile sockets, mount `74HC00` inverted on the `PIA` if socketed, and verify cover/mezzanine clearance before reassembly.
+   - The SMEC **Power PCB** stacks directly above the Logic PCB via a `14-pin` internal mezzanine header ([SMEC 68HC11 Reference](smec-68hc11)). Stacking a `DIP` socket + EEPROM + `74HC00` or tall Ostrich 2.0 header on top of the EPROM site interferes mechanically with the Power Module. Use low-profile sockets, mount `74HC00` inverted on the `PIA` if socketed, and verify cover/mezzanine clearance before reassembly.
 
 ---
 
@@ -101,8 +101,8 @@ flowchart TD
 
 ## Related Pages
 
-- [Hardware Bench Overview](hardware-bench-overview.md)
-- [1988–1989 Chrysler SMEC (`68HC11`) Reference](../ecu-families/smec-68hc11.md)
-- [60-Way Harness Pin 11 Safety Matrix](pin-11-safety-matrix.md)
-- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](../rom-and-sci/sci-7812-and-62500-protocol.md)
-- [Wiki Home](Home.md)
+- [Hardware Bench Overview](hardware-bench-overview)
+- [1988–1989 Chrysler SMEC (`68HC11`) Reference](smec-68hc11)
+- [60-Way Harness Pin 11 Safety Matrix](pin-11-safety-matrix)
+- [Chrysler SCI `7812.5` & `62,500` Baud Protocol](sci-7812-and-62500-protocol)
+- [Wiki Home](Home)
