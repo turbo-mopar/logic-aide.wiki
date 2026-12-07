@@ -3,7 +3,7 @@
 The single highest-risk electrical fault across Chrysler `1988–1993` `60-way` engine controllers occurs at **Cavity 11 (`Pin 11`)**. Despite sharing a physically keyed `60-way` connector shell, **1988–1989 SMEC** and **1990–1993 SBEC / SBEC-II** harnesses assign `Pin 11` to electrically opposite roles.
 
 > [!CAUTION]
-> **Hardware Deadbolt & Short-Circuit Hazard**:
+> **Read-Only ECU Protection & Short-Circuit Hazard**:
 > - On **1988–1989 SMEC** factory harnesses, `Pin 11` is **unpopulated (blank cavity)** until pinned for EEPROM in-circuit programming (`+12V` VPP/flash bias when the internal `22V` Zener clamp is bypassed, or `> 22V` stock bootstrap threshold).
 > - On **1990–1993 SBEC / SBEC-II** harnesses (verified across both `1991` FSM Wiring Diagrams Supplement and `1992` T1 SBEC-II pinouts), **BOTH `Pin 11` AND `Pin 12` are `Z12 16BK/TN Power Ground`** bonded directly to chassis/engine ground.
 > - **Catastrophic Failure Mode**: Plugging a flash-modified SMEC onto a grounded SBEC `Pin 11` harness—or applying `+12V`/`~21V` bootstrap power to `Pin 11` on an SBEC car—creates a **direct dead short to ground**, melting harness insulation, blowing supply fuses, or destroying internal VPP/Zener PCB traces.
@@ -39,7 +39,7 @@ The single highest-risk electrical fault across Chrysler `1988–1993` `60-way` 
 
 ## 4. Mandatory Pre-Connect DMM Verification Protocol (Human Only)
 
-Perform every step below in sequence with **Ignition `OFF`**, **ECU unplugged** from the `60-way` harness, and no external serial/bootstrap tool attached (`docs/HARDWARE_AND_SCI_PROTOCOL.md`):
+Perform every step below in sequence with **Ignition `OFF`**, **ECU unplugged** from the `60-way` harness, and no external serial/bootstrap tool attached (`docs/specs/ROM_TWIN_AND_SAFETY_SPEC.md`):
 
 1. **Gate 1 — `Pin 11` to `Pin 12` (`Z12` Power Ground) Resistance Test**:
    - Set a Digital Multimeter (`DMM`) to resistance (`Ohms`) / continuity mode.
@@ -82,11 +82,21 @@ flowchart TD
     sci_check --> pass
 ```
 
-## 6. FTDI Serial Isolation & Hardware Deadbolt Boundaries
+## 6. FTDI Serial Isolation & Read-Only ECU Protection Boundaries
 
 - **Galvanic & Transient Protection (`FT232RL`)**: Because automotive harnesses carry inductive alternator spikes and potential `+12V`/`~21V` Pin 11 bootstrap voltages adjacent to `3.3V`/`5V` TTL SCI lines, isolate the USB host with an `ADuM3160` (or opto-isolated `TX`/`RX` barrier) and protect `Pin 25` (`SCI TX`) and `Pin 45` (`SCI RX`) with `1 kOhm–4.7 kOhm` series resistors and bidirectional TVS / `5.1 V` Zener clamps.
 - **Bootstrap Path Separation**: Keep any manual SMEC `Pin 11` programming switch physically separated from `Pin 25`/`Pin 45` logic rails and engage it **only** after confirming SMEC board identity and `OL` ground isolation on `Pin 11`.
-- **Agent Hardware Deadbolt**: LogicAIDE software agents remain strictly read-only (`0xF2`/`0xF4`/`0xF6` SCI telemetry and offline simulation) and never issue serial bootloader writes, probe live COM/USB hardware ports, or alter stock ROM baselines.
+- **Agent Read-Only ECU Protection**: LogicAIDE software agents remain strictly read-only (`0xF2`/`0xF4`/`0xF6` SCI telemetry and offline simulation) and never issue serial bootloader writes, probe live COM/USB hardware ports, or alter stock ROM baselines.
+
+## 7. `1995–1999` OBD-II `SBEC3` `+20V` Flash Bootloader Generation Boundary
+
+> [!CAUTION]
+> **Hard Era Boundary — NEVER Apply `+20V` to `1986–1993` `60-Way` Pins or Harnesses**: `1995–1999` `SBEC3` flash programming voltages are strictly incompatible with `1986–1993` `6803` / `68HC11` EPROM hardware (`LM`, `SMEC`, `SBEC`, and `SBEC2`). Injecting `+20V` onto `1986–1993` `60-way` harnesses—especially grounded `Pin 11` (`Z12`) or `5V` SCI cavities—causes immediate dead-shorts or permanent controller damage.
+
+| Era & ECU Family | Years | Memory & Burn Workflow | SCI / Pin Interface | `+20V` Flash Pulse & LogicAIDE Scope |
+| :--- | :--- | :--- | :--- | :--- |
+| **`1986–1993` `LM` (`27C128` `16K`), `SMEC`, `SBEC` / `SBEC2` (`27C256` `32K`)** | `1986–1993` | UV-erasable / socketed EPROM (`Manual Bench Burn Only` out of the vehicle). | Standard `60-way` `5V` SCI (`Pin 25` / `Pin 45` on `SBEC`/`SBEC2`; `Pin 51` / `Pin 31` on `SMEC`) plus the `Pin 11` `Z12` ground-short hazard. | **NEVER apply `+20V`** to `1986–1993` `60-way` pins or harnesses. Supported strictly read-only by LogicAIDE's `68HC11` EPROM simulator & telemetry scope. |
+| **Later-Generation `SBEC3`** | `1995–1999` | Internal flash bootloader (no socketed `27C128` / `27C256` EPROM). | Flash-era architecture requiring a `+20V` programming enable pulse on Chrysler diagnostic pins to enter bootloader write mode. | **OUT OF SCOPE & UNSAFE FOR `1986–1993`**: Outside LogicAIDE's read-only `1986–1993` `68HC11` EPROM simulator scope; never bridge `SBEC3` `+20V` bootstrap tooling onto `SMEC`/`SBEC` hardware. |
 
 ## Related Pages
 

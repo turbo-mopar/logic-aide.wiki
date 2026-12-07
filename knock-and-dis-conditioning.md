@@ -3,7 +3,7 @@
 This reference covers two bench and auxiliary signal-conditioning assemblies documented for Chrysler `2.2L` / `2.5L` / `2.4L` platforms: (1) the opto-isolated **SCI / Knock Conditioning Box** and Arduino `Knock_Board` interface, and (2) the **PIC-based Waste-Spark DIS Adaptor** (`1-3-4-2` coil-pair driver).
 
 > [!CAUTION]
-> **Hardware Deadbolt & Isolation Boundary**:
+> **Read-Only ECU Protection & Isolation Boundary**:
 > Never connect an unprotected `3.3 V` or `5 V` USB-UART adapter to Chrysler `60-way` SCI or ignition lines without verified optical isolation (`4N25`), series current-limiting, and `5.1 V` Zener clamping (`1N4733A-TR`). Always perform the `Pin 11` / `Pin 25` / `Pin 45` DMM verification in [Pin 11 Safety Matrix](pin-11-safety-matrix) prior to harness attachment.
 
 ---
@@ -129,6 +129,47 @@ flowchart LR
     wdt -->|"Yes: Cyl 1 or 4"| c14
     wdt -->|"Yes: Cyl 2 or 3"| c23
 ```
+
+---
+
+## 4. ATtiny84 Hall-Effect Crank & Cam Bench Stimulator (Hardware BOM & Architecture)
+
+To test Chrysler `60-way` SMEC/SBEC controllers off-vehicle without a spinning distributor or engine block, an `8-bit` **`ATtiny84`** microcontroller can act as a dual-channel Hall-effect crank (`CKP`) and cam sync (`CMP`) bench stimulator:
+
+- **Timer & Analog RPM Control**: Hardware **`Timer0` / `Timer1`** `CTC` / `PWM` compare-match timers generate phase-locked `CKP` and `CMP` pulse trains scaled continuously across **`200` to `7000+` RPM** from an `ADC` analog RPM potentiometer.
+- **0–5 V TTL Output Buffering & Isolation**:
+  - `0–5 V` TTL square-wave outputs drive **`CKP`** (crank reference, `Cav 24` on `60-way` `1990–1993` SBEC/SBEC-II `K24`; `1988` SMEC used `Pin 47` `N7`) and **`CMP`** (cam sync, `Cav 44` on `1992+` `60-way` SBEC-II `K44` — unassigned on `1988–1989` SMEC and `1990–1991` TBI SBEC, where `1988` SMEC used `Pin 26` `Y7`).
+  - Both MCU output pins are buffered through series current-limiting resistors and open-collector isolation drivers with external `5 V` pull-ups powered from a regulated `5 V` bench rail, isolating the `ATtiny84` from `+12 V` ignition coil and injector flyback transients.
+- **Oscilloscope Pre-Connect Checklist**:
+  1. Confirm `Pin 11` / `Pin 12` (`Z12`) ground continuity and `Pin 2` / `Pin 3` / `Pin 25` / `Pin 45` harness compatibility per the [60-Way Connector Atlas](60-way-connector-atlas) before attaching the stimulator harness.
+  2. Probe `60-way` harness `Cav 24` (`CKP`) and `Cav 44` (`CMP`) unloaded and loaded on an oscilloscope: verify clean `0–5 V` square-wave voltage swing across the full `200–7000+` RPM sweep.
+  3. Verify the target phase offset between `CKP` and `CMP` rising/falling edges matches the ECU generation under test.
+  4. Confirm zero ringing or voltage overshoot **`> 5.2 V`** on either `Cav 24` or `Cav 44` prior to connecting a physical SMEC or SBEC.
+
+```mermaid
+flowchart LR
+    pot["ADC RPM Pot (200 to 7000+ RPM)"]
+    mcu["ATtiny84 Timer0/Timer1 CTC/PWM"]
+    buf["Open-Collector Buffer + 5V Pull-Ups (Current-Limited)"]
+    scope["Oscilloscope Check (0-5V Swing, Phase Offset, <= 5.2V)"]
+    ckp["60-Way SMEC/SBEC CKP Input (Cav 24)"]
+    cmp["60-Way SMEC/SBEC CMP Input (Cav 44)"]
+
+    pot --> mcu
+    mcu -->|"CKP & CMP TTL"| buf
+    buf --> scope
+    scope -->|"Verified 0-5V"| ckp
+    scope -->|"Verified 0-5V"| cmp
+```
+
+### Chrysler 4-Cylinder & SRT-4 Crank / Cam Trigger Degree Table
+
+| Model Years | Engine / Platform | Crank (`CKP`) Pattern | Cam (`CMP`) Sync & Base Timing | Controller Compatibility |
+| :--- | :--- | :--- | :--- | :--- |
+| **`1984–1993`** | `2.2L / 2.5L SOHC` (`Distributor Dual-HEP`) | `4` shutter windows/cam rev (`2` pulses/crank rev) | Fixed base sync at **`12 deg BTDC`** (`Cav 24` / `Cav 44` on `1992+` SBEC-II; `Pin 47` / `Pin 26` on `1988` SMEC) | `LM`, `SMEC`, `SBEC` / `SBEC-II` (`60-way`) |
+| **`1991–1993`** | `2.2L Turbo III 16V Lotus DOHC` (`DIS`) | Crank trigger notches | Cam Hall sensor feeding wasted-spark `DIS` coils | `SBEC` / `SBEC-II` (`DIS`) |
+| **`1995–2002`** | `Non-NGC 2.0L ECC/ECB & 2.4L EDZ DOHC` | `4` pairs of crank notches at **`69 deg, 49 deg, 29 deg, 9 deg BTDC`** | Paired with **`9 deg BTDC`** cam sync | `SBEC-III` / `JTEC` (Non-NGC) |
+| **`2003–2005`** | `NGC / SRT-4 2.4L Turbo` | **`36-2+2`** crank wheel with two missing/offset tooth windows | Multi-edge cam sync | `NGC` (**NOT compatible** with `1986–1993` `LM`/`SMEC`/`SBEC`) |
 
 ---
 

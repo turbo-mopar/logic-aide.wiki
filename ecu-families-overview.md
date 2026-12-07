@@ -3,7 +3,7 @@
 Chrysler `2.2L` / `2.5L` K-platform turbo and naturally aspirated engine controllers evolved across three core hardware generations—from two-box `6803` Logic/Power Modules to dual-board `68HC11` SMECs and single-board `68HC11` SBEC / SBEC-II units—with `SBEC-II` (`1994–1995` DOHC `2.0L ECC` / `2.4L EDZ` Wave C extensions) continuing the `60-way` architecture.
 
 > [!CAUTION]
-> **Hardware Deadbolt & `Pin 11` Cross-Plug Gate**: Although `1988–1989` SMEC and `1990–1993+` SBEC/SBEC-II share a keyed `60-way` connector, `Pin 11` is factory blank/bootstrap-capable on SMEC harnesses and grounded (`Z12 16BK/TN` Power Ground) on SBEC/SBEC-II harnesses. Always execute the [Pin 11 Safety Matrix](pin-11-safety-matrix) DMM check before energizing or swapping hardware.
+> **Read-Only ECU Protection & `Pin 11` Cross-Plug Gate**: Although `1988–1989` SMEC and `1990–1993+` SBEC/SBEC-II share a keyed `60-way` connector, `Pin 11` is factory blank/bootstrap-capable on SMEC harnesses and grounded (`Z12 16BK/TN` Power Ground) on SBEC/SBEC-II harnesses. Always execute the [Pin 11 Safety Matrix](pin-11-safety-matrix) DMM check before energizing or swapping hardware.
 
 ## Controller Generation Comparison Matrix
 
@@ -32,6 +32,14 @@ flowchart LR
     p11_smec --> gate
     p11_sbec --> gate
 ```
+
+## `1995–1999` OBD-II `SBEC3` `+20V` Flash Bootloader Generation Boundary
+
+> [!CAUTION]
+> **Hard Era Separation (`1986–1993` EPROM vs. `1995–1999` `SBEC3`)**: NEVER apply `+20V` to `1986–1993` `60-way` pins or harnesses. Applying an `SBEC3` `+20V` flash-enable pulse to a `1986–1993` `SMEC`, `SBEC`, or `SBEC2` harness creates an immediate dead-short on grounded `Pin 11` (`Z12`) or destroys `5V` SCI/logic silicon.
+
+- **`1986–1993` Pre-1995 EPROM Era (`LM` `27C128` `16K`, `SMEC`, `SBEC` / `SBEC2` `27C256` `32K`)**: Uses UV/socketed EPROMs (`Manual Bench Burn Only` out of the car) and standard `60-way` `5V` SCI (`Pin 25`/`Pin 45` on `SBEC`/`SBEC2`, `Pin 51`/`Pin 31` on `SMEC`, plus the `Pin 11` ground-short hazard). LogicAIDE operates strictly within this read-only `1986–1993` `68HC11` EPROM simulator and telemetry boundary.
+- **`1995–1999` `SBEC3` Flash Era**: Uses an internal flash bootloader requiring a `+20V` programming enable pulse on Chrysler diagnostic pins—completely outside LogicAIDE's read-only `1986–1993` `68HC11` EPROM simulator scope and strictly unsafe for `1986–1993` `SMEC`/`SBEC` hardware.
 
 ## Verified Wave B Reference Articles
 
